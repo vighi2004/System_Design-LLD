@@ -22,6 +22,10 @@ public class playlist {
       }
       else{
          list.add(s);
-      }
+      } 
     }
+    public List<song> getSongs() {
+        return list;
+    }
+
 }

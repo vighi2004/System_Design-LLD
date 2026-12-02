@@ -1,7 +1,5 @@
 //Studying about Command Design Pattern using example of remote controller smart home.
-
 import java.util.ArrayList;
-
 interface Icommand{
     void excute();
     void undo();

@@ -1,41 +1,54 @@
 package MusicPlayer.core;
+
 import MusicPlayer.models.song;
 import MusicPlayer.device.IAudioOutputDevice;
+
 public class AudioEngine {
-    private song current;
-    private boolean isPaused;
-    public AudioEngine(){
-          current=null;
-          isPaused=false;
+    private song currentSong;
+    private boolean songIsPaused;
+
+    public AudioEngine() {
+        currentSong = null;
+        songIsPaused = false;
     }
-    public String getCurrentSongTitle(){
-        if(current!=null){
-            return current.getTitle();
+
+    public String getCurrentSongTitle() {
+        if (currentSong != null) {
+            return currentSong.getTitle();
         }
         return "";
     }
-    public boolean isPause(){
-        return  isPaused;
+
+    public boolean isPaused() {
+        return songIsPaused;
     }
-    public void play(IAudioOutputDevice aod,song s){
-        if(s==null){
-           throw new Error("no song found!!!");
+
+    public void play(IAudioOutputDevice aod, song song) {
+        if (song == null) {
+            throw new RuntimeException("Cannot play a null song.");
         }
-        if(isPaused && s==current){
-              isPaused=false;
-              System.out.println("Resuming song "+s.getTitle());
-              aod.playAudio(s);
-              return;
+        // Resume if same song was paused
+        if (songIsPaused && song == currentSong) {
+            songIsPaused = false;
+            System.out.println("Resuming song: " + song.getTitle());
+            aod.playAudio(song);
+            return;
         }
+
+        currentSong = song;
+        songIsPaused = false;
+        System.out.println("Playing song: " + song.getTitle());
+        aod.playAudio(song);
     }
-    public void pause(){
-        if(current==null){
-            throw new Error("no song found!!!");
+
+    public void pause() {
+        if (currentSong == null) {
+            throw new RuntimeException("No song is currently playing to pause.");
         }
-        if(isPaused){
-            throw new Error("song is already paused!!!");
+        if (songIsPaused) {
+            throw new RuntimeException("Song is already paused.");
         }
-        isPaused=true;
-        System.out.println("song paused .. "+current.getTitle());
+        songIsPaused = true;
+        System.out.println("Pausing song: " + currentSong.getTitle());
     }
 }
